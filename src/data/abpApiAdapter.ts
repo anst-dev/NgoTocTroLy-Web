@@ -193,7 +193,6 @@ export function createAbpApiAdapter(baseUrl: string = '', opts?: AbpApiAdapterOp
     }
     return parseJson<T>(res, `ABP API ${method} ${path}`);
   };
-
   const putDoc = async (collection: string, id: string, data: DocData, merge: boolean): Promise<void> => {
     await requestJson<CloudDocumentDto>(docPath(collection, id), {
       method: 'PUT',
